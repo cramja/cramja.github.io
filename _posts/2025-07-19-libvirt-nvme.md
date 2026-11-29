@@ -32,7 +32,7 @@ I configured the default network to disable dhcp so that I could use my local dn
 </network>
 ```
 
-Example dnsmasq conf for my network. I'm use iPXE chainloading and built the .efi and .ipxe files from the ipxe repo.
+Example dnsmasq conf for my network. I'm using iPXE chainloading and built the .efi and .ipxe files from the ipxe repo.
 ```sh
 # cat /etc/dnsmasq.conf
 
@@ -66,7 +66,7 @@ initrd http://192.168.122.1/rocky8/images/pxeboot/initrd.img
 boot
 ```
 
-I'd also copied the rocky linux installation media from the ISO image to `/var/www/html/` to was serving over apache for the kickstart process.
+I'd also copied the rocky linux installation media from the ISO image to `/var/www/html/` and served it over Apache for the kickstart process.
 
 ```sh
 # ls -al  /var/www/html/
@@ -123,7 +123,7 @@ virsh define rocky-pxe.xml
 # or you can load the generated rocky-pxe.xml and use `virsh edit rocky-pxe`
 ```
 
-The key edits to get this work work were these sections
+The key edits to get this working were these sections
 1. add the element `xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'` to the domain tag
 2. add the `<qemu:commandline>` section after `<devices/>` with the NVME details included
 3. set the os `firmware='efi'`. On saving in `virsh edit` and re-opening in `virsh edit`, the firmware section appeared. I had to set this to disable secure boot and change the `<loader>` and `<nvram>` sections to use the firmware paths without `.ms.` in the file path. This avoids a "permission denied" error that the UEFI loader will display after downloading the .efi file. You may have luck using a signed .efi file and using secureboot
@@ -136,7 +136,7 @@ The final XML will look something like this:
 
 ```xml
 <domain type='kvm' xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>
-  <name>rocky-nvme</name>
+  <name>rocky-pxe</name>
   <!-- snip -->
   <os firmware='efi'>
     <type arch='x86_64' machine='pc-q35-8.2'>hvm</type>
@@ -145,7 +145,7 @@ The final XML will look something like this:
       <feature enabled='no' name='secure-boot'/>
     </firmware>
     <loader readonly='yes' secure='no' type='pflash'>/usr/share/OVMF/OVMF_CODE_4M.fd</loader>
-    <nvram template='/usr/share/OVMF/OVMF_VARS_4M.fd'>/var/lib/libvirt/qemu/nvram/rocky-nvme_VARS.fd</nvram>
+    <nvram template='/usr/share/OVMF/OVMF_VARS_4M.fd'>/var/lib/libvirt/qemu/nvram/rocky-pxe_VARS.fd</nvram>
     <boot dev='network'/>
     <bootmenu enable='yes'/>
   </os>

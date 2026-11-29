@@ -2,12 +2,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
-  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+  {% assign meta_title = page.title | default: site.title | strip_html | strip_newlines | escape %}
+  {% if page.short %}
+    {% assign meta_description = page.short | strip_html | strip_newlines | truncate: 160 | escape %}
+  {% elsif page.excerpt %}
+    {% assign meta_description = page.excerpt | strip_html | strip_newlines | truncate: 160 | escape %}
+  {% else %}
+    {% assign meta_description = site.description | strip_html | strip_newlines | escape %}
+  {% endif %}
+  {% assign canonical_url = page.url | replace: 'index.html', '' | prepend: site.baseurl | prepend: site.url %}
+
+  <title>{{ meta_title }}</title>
+  <meta name="description" content="{{ meta_description }}">
   <meta name="author" content="Marc Spehlmann">
 
+  <meta property="og:title" content="{{ meta_title }}">
+  <meta property="og:description" content="{{ meta_description }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta name="twitter:card" content="summary">
+
   <link rel="shortcut icon" href="/assets/favicon.png">
-  <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
+  <link rel="canonical" href="{{ canonical_url }}">
 
   {% if page.math %}
   <!-- Math rendering support -->

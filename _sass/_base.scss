@@ -18,11 +18,21 @@
   --accent-color: #427a82;
   --accent-hover: #0e464e;
   --accent-visited: #246068;
+}
 
-  --tag-tech-color: #2f6c7d;
-  --tag-tech-bg: #e6f0f3;
-  --tag-writing-color: #5d6949;
-  --tag-writing-bg: #ecefe5;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text-color: #e6edf3;
+    --bg-color: #121417;
+    --surface-color: #1b1f24;
+    --border-color: #2d333b;
+    --muted-color: #9aa4b2;
+    --muted-dark: #c9d1d9;
+
+    --accent-color: #6cb6c2;
+    --accent-hover: #96d4de;
+    --accent-visited: #589da8;
+  }
 }
 
 *,
@@ -166,6 +176,7 @@ pre {
 canvas {
   max-width: 100%;
   height: auto;
+  background-color: #fdfdfd;
   border: 2px solid var(--border-color);
   border-radius: 5px;
   margin: 0 auto 1rem;

@@ -1,41 +1,51 @@
 ---
-layout: content-sidebar
+layout: content-center
 ---
 
-<div class="post-list">
-  <ul>
-    {% for post in site.posts %}
-    {% assign category = post.categories[0] %}
-    <li class="post-list-row" data-category="{{ category }}">
-      <div class="post-list-container">
-        <div class="post-list-left">
-          <time class="post-list-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time>
-          {% if category %}
-          <div class="post-list-categories">
-            <button
-              type="button"
-              class="post-category-label post-category-{{ category }}"
-              data-category="{{ category }}"
-              aria-pressed="false"
-            >{{ category }}</button>
-          </div>
-          {% endif %}
-        </div>
+<section class="intro">
+  <p>{{ site.description }}</p>
+</section>
 
-        <div class="post-list-right">
+{% assign notes = site.posts | where_exp: "post", "post.kind != 'experiment'" %}
+{% if notes.size > 0 %}
+<section class="home-section">
+  <h2 class="section-heading">Technical Notes</h2>
+  <ul class="post-list">
+    {% for post in notes %}
+    <li class="post-list-item">
+      <div class="post-list-row">
+        <time class="post-list-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <div class="post-list-body">
           <a class="post-list-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-          <div class="post-list-preview">
-            {% if post.short %}
-            <p>{{ post.short }}</p>
-            {% else %}
-            <p>{{ post.content | strip_html | truncatewords: 60 }}</p>
-            {% endif %}
-          </div>
+          {% if post.short %}
+          <p class="post-list-summary">{{ post.short }}</p>
+          {% endif %}
         </div>
       </div>
     </li>
     {% endfor %}
   </ul>
-</div>
+</section>
+{% endif %}
 
-<script src="/assets/category-button-filter.js" defer></script>
+{% assign experiments = site.posts | where: "kind", "experiment" %}
+{% if experiments.size > 0 %}
+<section class="home-section">
+  <h2 class="section-heading">Web Experiments</h2>
+  <ul class="post-list">
+    {% for post in experiments %}
+    <li class="post-list-item">
+      <div class="post-list-row">
+        <time class="post-list-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <div class="post-list-body">
+          <a class="post-list-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
+          {% if post.short %}
+          <p class="post-list-summary">{{ post.short }}</p>
+          {% endif %}
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

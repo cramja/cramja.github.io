@@ -1,6 +1,6 @@
 title: marc | cramja
 email: marc.spehlmann@gmail.com
-description: marc's blog. I write about my work, research, and ideas.
+description: A few web experiments and technical notes
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://spehl.net"
 github_username: cramja

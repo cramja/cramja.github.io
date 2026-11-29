@@ -59,3 +59,61 @@
 .highlight .vg { color: #bb60d5 } /* Name.Variable.Global */
 .highlight .vi { color: #bb60d5 } /* Name.Variable.Instance */
 .highlight .il { color: #40a070 } /* Literal.Number.Integer.Long */
+
+@media (prefers-color-scheme: dark) {
+  .highlight .hll { background-color: #3b3b1f }
+  .highlight .c,
+  .highlight .cm,
+  .highlight .c1 { color: #8b949e }
+  .highlight .cs { color: #8b949e; background-color: #2d1f1f }
+  .highlight .k,
+  .highlight .cp,
+  .highlight .kc,
+  .highlight .kd,
+  .highlight .kn,
+  .highlight .kp,
+  .highlight .kr,
+  .highlight .nb,
+  .highlight .ne,
+  .highlight .ow,
+  .highlight .bp { color: #7ee787 }
+  .highlight .o { color: #c9d1d9 }
+  .highlight .kt { color: #ffa657 }
+  .highlight .m,
+  .highlight .mf,
+  .highlight .mh,
+  .highlight .mi,
+  .highlight .mo,
+  .highlight .il { color: #79c0ff }
+  .highlight .s,
+  .highlight .na,
+  .highlight .sb,
+  .highlight .sc,
+  .highlight .sd,
+  .highlight .s2,
+  .highlight .se,
+  .highlight .sh,
+  .highlight .si,
+  .highlight .sx,
+  .highlight .sr,
+  .highlight .s1 { color: #a5d6ff }
+  .highlight .ss { color: #a5d6ff }
+  .highlight .nc,
+  .highlight .nn,
+  .highlight .nf,
+  .highlight .nl,
+  .highlight .nt { color: #d2a8ff }
+  .highlight .no { color: #79c0ff }
+  .highlight .nd { color: #c9d1d9 }
+  .highlight .ni { color: #ffa657 }
+  .highlight .nv,
+  .highlight .vc,
+  .highlight .vg,
+  .highlight .vi { color: #f2cc60 }
+  .highlight .gh,
+  .highlight .gu { color: #79c0ff }
+  .highlight .gd { color: #ff7b72 }
+  .highlight .gi { color: #7ee787 }
+  .highlight .go { color: #8b949e }
+  .highlight .gp { color: #ffa657 }
+}
