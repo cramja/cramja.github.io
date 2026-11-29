@@ -4,531 +4,362 @@
 
 @charset "utf-8";
 
-@import url("https://fonts.googleapis.com/css?family=Open+Sans");
+@use "base";
+@use "syntax-highlighting";
 
-$sans-font-family: "Open Sans", sans-serif;
-$serif-font-family: "Alegreya", "serif";
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap");
 
-$base-font-family: $sans-font-family;
-$base-font-size: 16px;
-$base-font-weight: 500;
-$big-font-size: $base-font-size * 1.5;
-$small-font-size: $base-font-size * 0.875;
-$tiny-font-size: $base-font-size * 0.675;
-$base-line-height: 1.7;
+/* Layout landmarks */
+.site-header {
+  background-color: var(--surface-color);
+  border-bottom: 1px solid var(--border-color);
+}
 
-$spacing-unit: 30px;
-$footer-height: 0px;
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
 
-$text-color: #333;
-$background-color: #fdfdfd;
-$brand-color: #2a7ae2;
+.site-brand {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-color);
 
-$grey-color: #828282;
-$grey-color-light: lighten($grey-color, 40%);
-$grey-color-dark: darken($grey-color, 25%);
-$grey-color-darker: darken($grey-color, 70%);
-
-$content-width: 900px;
-
-$color-first-0: #2b823a; // Main Primary color */
-$color-first-1: #82c38d;
-$color-first-2: #51a35f;
-$color-first-3: #10621e;
-$color-first-4: #00410b;
-
-$color-second-0: #246068; // Main Secondary color (1) */
-$color-second-1: #69969c;
-$color-second-2: #427a82;
-$color-second-3: #0e464e;
-$color-second-4: #012e34;
-
-$color-third-0: #779d34; // Main Secondary color (2) */
-$color-third-1: #cfec9d;
-$color-third-2: #a0c562;
-$color-third-3: #527614;
-$color-third-4: #324f00;
-
-$color-tag-0: #6799a8;
-$color-tag-0-light: lighten(#6799a8, 40%);
-
-$color-tag-1: #a3ad90;
-$color-tag-1-light: lighten(#a3ad90, 30%);
-
-// Use media queries like this:
-// @include media-query($on-palm) {
-//     .wrapper {
-//         padding-right: $spacing-unit / 2;
-//         padding-left: $spacing-unit / 2;
-//     }
-// }
-@mixin media-query($device) {
-  @media screen and (max-width: $device) {
-    @content;
+  &:visited,
+  &:hover {
+    color: var(--text-color);
+    text-decoration: none;
   }
 }
 
-// Import partials from `sass_dir` (defaults to `_sass`)
-@import "base", "syntax-highlighting";
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
 
-// Prevent horizontal overflow on content containers
-.container,
-.container-fluid,
-.content,
-.post-content,
-.sidebar-right {
+  .nav-link {
+    color: var(--muted-color);
+    font-size: 0.95rem;
+
+    &:hover,
+    &.active {
+      color: var(--text-color);
+      text-decoration: none;
+    }
+
+    &.active {
+      font-weight: 600;
+    }
+  }
+}
+
+.site-main {
+  flex: 1 0 auto;
   width: 100%;
-  max-width: 100%;
-  overflow-wrap: break-word;
-  word-break: break-word;
-  box-sizing: border-box;
 }
-
-// Prevent horizontal scroll on html and body
-html,
-body {
-  overflow-x: hidden;
-}
-
-// Make sure images and tables don't overflow
-img,
-table {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-// Allow horizontal scroll for code/pre blocks
-pre,
-code {
-  max-width: 100%;
-  overflow-x: auto;
-  white-space: pre;
-  word-break: break-word;
-}
-
-// Responsive adjustments for padding/margins
-@mixin media-query($on-palm) {
-  .container,
-  .container-fluid,
-  .content,
-  .post-content,
-  .sidebar-right {
-    width: 100vw;
-    max-width: 100vw;
-    padding-left: 4px;
-    padding-right: 4px;
-    box-sizing: border-box;
-    margin-left: 0;
-    margin-right: 0;
-  }
-  .sidebar-container {
-    flex-direction: column;
-  }
-  .sidebar-left,
-  .sidebar-right {
-    width: 100vw;
-    max-width: 100vw;
-  }
-  // Ensure code blocks scroll internally on mobile
-  pre,
-  code {
-    max-width: 100vw;
-    overflow-x: auto;
-    white-space: pre;
-    display: block;
-  }
-}
-
-// --- Begin consolidated layout styles from _sass/_layout.scss ---
-
-hr {
-  margin: 60px;
-}
-
-.home {
-  padding: 10px;
-}
-
-// .navbar-brand {
-//   font-family: 'UnifrakturCook' cursive;
-// }
 
 .content {
-  margin-top: 30px;
-}
-
-.page-wrap {
-  min-height: 100%;
-  margin-bottom: -$footer-height;
-}
-
-.page-wrap:after {
-  content: "";
-  display: block;
-}
-
-/**
- * Site header
- */
-.site-header {
-  min-height: 56px;
-}
-
-.site-title {
-  font-size: 2em;
-  display: block;
+  margin: 2rem auto 3rem;
+  padding: 0 1.25rem;
   width: 100%;
-  text-align: center;
+  overflow-wrap: break-word;
 }
 
-/**
- * Page content
- */
-.page-content {
-  padding-bottom: 100px;
-
-  p {
-    color: $grey-color-dark;
-  }
-}
-
-.page-heading {
-  font-size: $big-font-size;
-}
-
-.post {
+.content-center {
   max-width: 880px;
-  padding: 64px;
-  background: #f5f5f5b8;
-  box-shadow: 12px 18px 24px rgba(0, 0, 0, 0.1);
 }
 
-@media screen and (max-width: 600px) {
-  .post {
-    padding: 16px;
-    background: $background-color;
-    box-shadow: 0px 0px 0px rgba(0, 0, 0, 0.1);
+.content-full {
+  max-width: 1200px;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-color);
+  padding: 1.25rem;
+  margin-top: auto;
+}
+
+.footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted-color);
+  font-size: var(--font-size-sm);
+
+  &:visited {
+    color: var(--muted-color);
   }
-  .page-content {
-    padding-bottom: 20px;
+
+  &:hover {
+    color: var(--text-color);
+    text-decoration: none;
   }
 }
 
-@media screen and (max-width: 720px) {
-  .post-list-left {
-    display: none;
-  }
-}
-
-@media screen and (max-width: 1080px) {
-  .sidebar-left {
-    display: none;
-  }
-}
-
+/* Sidebar + main column layout */
 .sidebar-container {
   display: flex;
+  align-items: flex-start;
+  gap: 2rem;
 }
 
 .sidebar-left {
-  flex: 1 1 520px;
+  flex: 0 0 240px;
+  min-width: 0;
 }
 
 .sidebar-right {
-  flex: 1 1 100%;
-}
-
-#post-everything {
-  margin-top: 60px;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 880px;
 }
 
 .post-overview {
-  opacity: 0.2;
-  transition: opacity 0.3s ease-out;
+  list-style: none;
+  margin: 0;
+  opacity: 0.45;
+  transition: opacity 0.25s ease-out;
 
-  &:hover {
+  &:hover,
+  &:focus-within {
     opacity: 1;
-    transition: opacity 0.8s ease-out;
   }
 
-  > ul {
+  .archive-year {
+    margin-bottom: 0.5rem;
+  }
+
+  summary {
+    font-size: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
     list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  ul {
+    list-style: none;
+    margin: 0.4rem 0 0.75rem 0.5rem;
+    font-size: var(--font-size-sm);
+  }
+
+  li {
+    margin-bottom: 0.35rem;
+  }
+
+  time {
+    color: var(--muted-color);
+    font-size: var(--font-size-xs);
+    margin-right: 0.35rem;
   }
 }
 
+/* Post list */
 .post-list {
-  margin-left: 0;
-
   > ul {
     list-style: none;
+    margin: 0;
     max-width: 880px;
-    margin-left: 0px;
 
     > li {
-      margin: 30px 0px;
-      clear: both;
+      margin: 0 0 2rem;
     }
   }
 }
 
 .post-list-container {
   display: flex;
-  align-items: stretch;
+  align-items: flex-start;
+  gap: 1.25rem;
 }
 
 .post-list-left {
-  flex: 1 1 120px;
+  flex: 0 0 110px;
+  padding-top: 0.35rem;
 }
 
 .post-list-right {
-  flex: 4 4 100%;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .post-list-link {
-  font-size: $big-font-size;
-  font-family: $sans-font-family;
+  display: inline-block;
+  font-size: var(--font-size-lg);
+  line-height: 1.25;
+  margin-bottom: 0.35rem;
 }
 
 .post-list-date {
-  padding-left: 4px;
-  font-size: $tiny-font-size;
-  color: $grey-color;
-  font-family: $sans-font-family;
-}
-
-.post-list-short {
-  margin-top: 20px;
-  line-height: 30px;
-  clear: both;
-}
-
-.post-meta {
-  font-size: $small-font-size;
-  color: $grey-color;
-}
-
-.post-link {
   display: block;
-  font-size: 24px;
+  font-size: var(--font-size-xs);
+  color: var(--muted-color);
+}
+
+.post-list-preview p {
+  margin-bottom: 0;
+  color: var(--muted-dark);
 }
 
 .post-list-categories {
-  margin-top: 6px;
-}
-
-.category-filter {
-  cursor: pointer;
-
-  &.selected {
-    color: black !important;
-  }
+  margin-top: 0.4rem;
 }
 
 .post-category-label {
-  border-width: 3px;
-  border-style: solid;
-  border-radius: 3px;
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  line-height: 1.4;
+  border: 1px solid transparent;
+  border-radius: 4px;
   cursor: pointer;
+
+  &.selected {
+    border-color: currentColor;
+    font-weight: 600;
+  }
 }
 
 .post-category-tech {
-  color: $color-tag-0;
-  background-color: $color-tag-0-light;
-  border-color: $color-tag-0-light;
+  color: var(--tag-tech-color);
+  background-color: var(--tag-tech-bg);
 }
 
 .post-category-writing {
-  color: $color-tag-1;
-  background-color: $color-tag-1-light;
-  border-color: $color-tag-1-light;
+  color: var(--tag-writing-color);
+  background-color: var(--tag-writing-bg);
 }
 
-/**
- * Posts
- */
+/* Articles & pages */
+.post {
+  max-width: 880px;
+  padding: 3rem;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
 .post-header {
-  font-family: $sans-font-family;
-  margin-bottom: $spacing-unit;
+  margin-bottom: 1.75rem;
 }
 
 .post-title {
-  font-size: $big-font-size;
-  letter-spacing: -1px;
-  line-height: 1;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.post-meta {
+  font-size: var(--font-size-sm);
+  color: var(--muted-color);
+  margin-bottom: 0;
 }
 
 .post-content {
-  line-height: $base-line-height;
   h1 {
-    font-size: $base-font-size * 1.5;
+    font-size: 1.5rem;
+    margin-top: 2rem;
   }
 
   h2 {
-    font-size: $base-font-size * 1.25;
+    font-size: 1.25rem;
+    margin-top: 1.75rem;
   }
 
   h3 {
-    font-size: $base-font-size * 1.1;
+    font-size: 1.1rem;
+    margin-top: 1.5rem;
   }
 
   img {
-    max-width: 66%;
-    margin: 0 auto;
+    max-width: 100%;
+    margin: 1rem auto;
     display: block;
   }
-}
 
-.post-footer {
-  text-align: center;
-}
-
-.readpage {
-  h1,
-  h2,
-  h3 {
-    font-family: $sans-font-family;
-  }
-}
-
-.page-list {
-  text-align: center;
-  font-family: $sans-font-family;
-  a,
-  em,
-  span {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-}
-
-.site-footer,
-.page-wrap:after {
-  height: $footer-height;
-}
-
-.site-footer {
-  width: 100%;
-}
-
-.social-media-list {
-  display: block;
-  .list-element {
+  svg {
+    max-width: 100%;
+    height: auto;
     display: block;
-    float: left;
-    width: 33%;
+    margin: 0 auto 0.75rem;
   }
 }
 
-.left {
-  text-align: left;
-}
-
-.right {
-  text-align: right;
-}
-
-.center {
-  text-align: center;
-}
-
-.footer-desc {
-  clear: both;
-  margin-top: 20px;
-  text-align: center;
-  color: $grey-color-dark;
-}
-
-.reading {
-  display: none;
-}
-
-.link-text {
-  font-family: $sans-font-family;
-}
-
+/* Gravity demo controls */
 #instructions {
-  color: $grey-color-light;
-  margin-left: 50px;
-  margin-right: 50px;
+  color: var(--muted-color);
+  font-size: var(--font-size-sm);
+  margin: 0.75rem auto 0;
+  max-width: 320px;
 }
 
 .tr {
-  clear: both;
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.2rem;
 }
 
-.te {
-  float: left;
-  min-width: 50px;
+.te:first-child {
+  min-width: 2rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
 }
 
-// --- End consolidated layout styles ---
-
-// Prevent horizontal overflow on content containers
-.container,
-.container-fluid,
-.content,
-.post-content,
-.sidebar-right {
-  width: 100%;
-  max-width: 100%;
-  overflow-wrap: break-word;
-  word-break: break-word;
-  box-sizing: border-box;
-}
-
-// Prevent horizontal scroll on html and body
-html,
-body {
-  overflow-x: hidden;
-}
-
-// Make sure images and tables don't overflow
-img,
-table {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-// Allow horizontal scroll for code/pre blocks
-pre,
-code {
-  max-width: 100%;
-  overflow-x: auto;
-  white-space: pre;
-  word-break: break-word;
-}
-
-// Responsive adjustments for padding/margins
-@mixin media-query($on-palm) {
-  .container,
-  .container-fluid,
-  .content,
-  .post-content,
-  .sidebar-right {
-    width: 100vw;
-    max-width: 100vw;
-    padding-left: 4px;
-    padding-right: 4px;
-    box-sizing: border-box;
-    margin-left: 0;
-    margin-right: 0;
+/* Responsive adjustments */
+@media screen and (max-width: 1080px) {
+  .sidebar-left {
+    display: none;
   }
-  .sidebar-container {
+
+  .sidebar-right {
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 720px) {
+  .content {
+    margin-top: 1.25rem;
+    padding: 0 1rem;
+  }
+
+  .post {
+    padding: 1.25rem;
+    background: var(--bg-color);
+    border: 0;
+  }
+
+  .post-list-container {
     flex-direction: column;
+    gap: 0.25rem;
   }
-  .sidebar-left,
-  .sidebar-right {
-    width: 100vw;
-    max-width: 100vw;
+
+  .post-list-left {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 0;
   }
-  // Ensure code blocks scroll internally on mobile
-  pre,
-  code {
-    max-width: 100vw;
-    overflow-x: auto;
-    white-space: pre;
-    display: block;
+
+  .post-list-categories {
+    margin-top: 0;
   }
 }

@@ -4,32 +4,31 @@ layout: content-sidebar
 
 <div class="post-list">
   <ul>
-    {% for post in site.posts %} {% assign category = post.categories[0] %}
-    <li class="post-list-row post-list-row-{{category}}">
+    {% for post in site.posts %}
+    {% assign category = post.categories[0] %}
+    <li class="post-list-row" data-category="{{ category }}">
       <div class="post-list-container">
         <div class="post-list-left">
-          <div class="post-list-date">{{ post.date | date: "%Y-%m-%d" }}</div>
+          <time class="post-list-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+          {% if category %}
           <div class="post-list-categories">
-            <span
-              class="post-category-label post-category-{{category}}"
-              data-category="{{category}}"
-            >
-              {{ category }}</span
-            >
+            <button
+              type="button"
+              class="post-category-label post-category-{{ category }}"
+              data-category="{{ category }}"
+              aria-pressed="false"
+            >{{ category }}</button>
           </div>
+          {% endif %}
         </div>
 
         <div class="post-list-right">
-          <a
-            class="post-list-link"
-            href="{{ post.url | prepend: site.baseurl }}"
-            >{{ post.title }}</a
-          >
+          <a class="post-list-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
           <div class="post-list-preview">
             {% if post.short %}
             <p>{{ post.short }}</p>
             {% else %}
-            <p>{{ post.content | strip_html | truncatewords:60}}</p>
+            <p>{{ post.content | strip_html | truncatewords: 60 }}</p>
             {% endif %}
           </div>
         </div>
@@ -39,4 +38,4 @@ layout: content-sidebar
   </ul>
 </div>
 
-<script type="text/javascript" src="assets/category-button-filter.js"></script>
+<script src="/assets/category-button-filter.js" defer></script>

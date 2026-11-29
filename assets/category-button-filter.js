@@ -1,19 +1,26 @@
-var gblog = {
-  _postListClass: ".post-list-row",
-  filter: null,
-  toggleFilter(category) {
-    if (gblog.filter == null) {
-      $(`${gblog._postListClass}`).hide();
-      $(`${gblog._postListClass}-${category}`).show();
-      gblog.filter = category;
-    } else {
-      $(`${gblog._postListClass}`).show();
-      gblog.filter = null;
-    }
+(() => {
+  let activeCategory = null;
+  const rows = document.querySelectorAll(".post-list-row");
+  const buttons = document.querySelectorAll(".post-category-label");
+
+  function applyFilter(category) {
+    activeCategory = activeCategory === category ? null : category;
+
+    rows.forEach((row) => {
+      const match = !activeCategory || row.dataset.category === activeCategory;
+      row.hidden = !match;
+    });
+
+    buttons.forEach((button) => {
+      const isSelected = activeCategory === button.dataset.category;
+      button.classList.toggle("selected", isSelected);
+      button.setAttribute("aria-pressed", String(isSelected));
+    });
   }
-};
 
-
-$(".post-category-label").on("click", function (e) {
-  gblog.toggleFilter(e.target.getAttribute("data-category"));
-});
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      applyFilter(button.dataset.category);
+    });
+  });
+})();

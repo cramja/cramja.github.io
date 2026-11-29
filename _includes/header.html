@@ -1,18 +1,9 @@
-<header class="site-header link-text">
-  <nav class="navbar navbar-expand-sm navbar-light bg-light">
-    <div class="container d-flex justify-content-between">
-
-      <a class="navbar-brand" href="/">{{ site.title | escape }}</a>
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse justify-content-end" id="navbarNavAltMarkup">
-        <div class="navbar-nav">
-          <a class="nav-item nav-link {% if page.name == 'index.html' %}active{% endif %}" href="/">Blog</a>
-          <a class="nav-item nav-link {% if page.name == 'about.md' %}active{% endif %}" href="/about">About</a>
-        </div>
-      </div>
-    </div>
-
-  </nav>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-brand" href="/">{{ site.title | escape }}</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link{% if page.name == 'index.html' %} active{% endif %}" href="/"{% if page.name == 'index.html' %} aria-current="page"{% endif %}>Blog</a>
+      <a class="nav-link{% if page.name == 'about.md' %} active{% endif %}" href="/about"{% if page.name == 'about.md' %} aria-current="page"{% endif %}>About</a>
+    </nav>
+  </div>
 </header>

@@ -1,2 +1,7 @@
 <footer class="site-footer">
+  <div class="footer-inner">
+    {% if site.github_username %}
+      {% include icon-github.html username=site.github_username %}
+    {% endif %}
+  </div>
 </footer>
