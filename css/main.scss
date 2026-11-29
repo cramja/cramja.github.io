@@ -229,23 +229,126 @@
 }
 
 /* Gravity demo controls */
-#instructions {
-  color: var(--muted-color);
-  font-size: var(--font-size-sm);
-  margin: 0.75rem auto 0;
-  max-width: 320px;
+#mycanvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
 }
 
-.tr {
+.sim-controls {
+  max-width: 640px;
+  margin: 1rem auto 0;
+  padding: 1rem;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.sim-controls-row {
   display: flex;
-  gap: 0.75rem;
-  margin-bottom: 0.2rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
 }
 
-.te:first-child {
-  min-width: 2rem;
-  font-family: var(--font-mono);
+.sim-btn,
+.sim-select {
+  padding: 0.45rem 0.85rem;
+  min-height: 38px;
+  font-family: inherit;
+  font-size: var(--font-size-sm);
   font-weight: 600;
+  color: var(--text-color);
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--accent-color);
+  }
+}
+
+.sim-btn:active {
+  opacity: 0.85;
+}
+
+.sim-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+
+  &:hover {
+    border-color: var(--border-color);
+  }
+}
+
+.sim-select {
+  padding-right: 0.65rem;
+}
+
+.sim-toggle.active {
+  color: var(--accent-contrast);
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.sim-slider-group,
+.sim-zoom-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.sim-control-label {
+  flex: 0 0 auto;
+  font-size: var(--font-size-sm);
+  color: var(--muted-dark);
+  min-width: 6.5rem;
+}
+
+.sim-value {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--muted-color);
+  margin-left: 0.25rem;
+}
+
+.sim-slider {
+  flex: 1 1 auto;
+  min-width: 0;
+  accent-color: var(--accent-color);
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.sim-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sim-btn-icon {
+  min-width: 38px;
+  padding: 0.45rem 0.6rem;
+}
+
+.sim-btn-zoom {
+  min-width: 3.6rem;
+  padding: 0.45rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+}
+
+.sim-hint {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--muted-color);
 }
 
 /* Responsive adjustments */

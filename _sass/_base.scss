@@ -18,6 +18,7 @@
   --accent-color: #427a82;
   --accent-hover: #0e464e;
   --accent-visited: #246068;
+  --accent-contrast: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -32,6 +33,7 @@
     --accent-color: #6cb6c2;
     --accent-hover: #96d4de;
     --accent-visited: #589da8;
+    --accent-contrast: #121417;
   }
 }
 
